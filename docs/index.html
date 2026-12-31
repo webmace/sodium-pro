@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sodium Pro – Culling-Mod für Minecraft 26.2</title>
-<meta name="description" content="Fabric-Mod für Minecraft 26.2: rendert keine Truhen, Tiere und Partikel, die du gerade nicht siehst. Läuft mit Sodium.">
+<title>Sodium+ Suite – vier FPS-Mods für Minecraft 26.2</title>
+<meta name="description" content="Sodium+, Sodium Pro, Sodium Shader und Sodium FrameGuard: vier Fabric-Mods für Minecraft 26.2, einzeln oder als fertiges Modpack.">
 <style>
 :root{
   color-scheme:dark;
@@ -60,6 +60,7 @@ section.block{padding:72px 0;border-top:1px solid var(--linie)}
 .karten p{color:var(--leise);font-size:.98rem;line-height:1.55}
 
 .diagramm{background:var(--flaeche);border-radius:8px;padding:28px;margin-top:36px;position:relative}
+.diagramm>h3{font-size:1.25rem!important;margin-bottom:22px!important}
 .diagramm h3{font-size:1.05rem;letter-spacing:0;margin-bottom:16px}
 .diagramm .gruppe+.gruppe{margin-top:34px}
 .zeile{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center;padding:7px 0;border-radius:4px}
@@ -70,8 +71,6 @@ section.block{padding:72px 0;border-top:1px solid var(--linie)}
 .zeile.wir .spur i{background:var(--fackel)}
 .zeile.wir .name{font-weight:700}
 .spur b{font-family:var(--zahl);font-weight:600;font-variant-numeric:tabular-nums}
-.tipp{position:absolute;pointer-events:none;background:#0e1013;border:1px solid var(--stein);border-radius:6px;padding:8px 12px;font-size:.88rem;opacity:0;transition:opacity .12s;z-index:2;max-width:260px}
-.tipp.an{opacity:1}
 details{margin-top:26px;color:var(--leise);font-size:.95rem}
 summary{cursor:pointer;color:var(--text)}
 .tabelle{overflow-x:auto}
@@ -105,26 +104,37 @@ footer p+p{margin-top:8px}
   .karte-szene figcaption{flex-direction:column;gap:4px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
+.mods article{background:var(--flaeche);border-radius:8px;padding:24px;display:flex;flex-direction:column}
+.mods img{display:block;margin-bottom:16px}
+.mods h3{font-size:1.3rem;margin-bottom:4px}
+.mods .art{color:var(--fackel-hell);font-size:.92rem;margin-bottom:12px}
+.mods ul{margin:0 0 22px;padding-left:18px;color:var(--leise);font-size:.98rem;line-height:1.55}
+.mods li+li{margin-top:8px}
+.mods .knopf{margin-top:auto;min-height:48px;text-align:center}
+.mods .hinweis{margin-top:10px}
+.profiltitel{font-size:1.3rem;margin:48px 0 12px}
+@media (max-width:700px){.mods{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header><div class="innen">
-  <a class="marke" href="#start">Sodium Pro</a>
-  <nav aria-label="Seite"><a href="#technik">Technik</a><a href="#fps">FPS-Vergleich</a><a href="#installation">Installation</a></nav>
+  <a class="marke" href="#start">Sodium+</a>
+  <nav aria-label="Seite"><a href="#mods">Mods</a><a href="#fps">FPS-Vergleich</a><a href="#installation">Installation</a></nav>
 </div></header>
 
 <main id="start">
 <div class="hero"><div class="innen">
   <div>
-    <h1>Sodium Pro</h1>
-    <p class="slogan">Was du nicht siehst, kostet keine FPS. Truhen und Tiere hinter Wänden werden gar nicht erst gezeichnet.</p>
-    <ul class="badges" aria-label="Kompatibilität"><li>MC 26.2</li><li>Fabric</li><li>Sodium Compatible</li></ul>
+    <h1>Sodium+</h1>
+    <p class="slogan">Vier kleine Mods für mehr FPS: Sodium+ blendet Verdecktes aus, Sodium Pro entlastet den Prozessor, Sodium Shader macht Schatten günstiger, Sodium FrameGuard hilft in vollen Lobbys.</p>
+    <ul class="badges" aria-label="Kompatibilität"><li>MC 26.2</li><li>Fabric</li><li>Für Sodium und Iris</li></ul>
     <div class="knoepfe">
-      <a class="knopf haupt" href="https://github.com/webmace/sodium-pro/releases/download/v1.0.0/sodium-pro-26.2-1.0.0.jar">Download für 26.2 (.jar)</a>
-      <a class="knopf neben" href="https://github.com/webmace/sodium-pro">Quellcode auf GitHub</a>
+      <a class="knopf haupt" href="downloads/sodium-plus-suite-26.2.mrpack" download>Modpack laden (.mrpack)</a>
+      <a class="knopf neben" href="#mods">Einzelne Mods</a>
     </div>
-    <p class="hinweis">Version 1.0.0. Inoffizielle Mod, nicht vom Sodium-Team.</p>
+    <p class="hinweis">Das Modpack enthält alle vier Mods, Sodium, Iris und alles Weitere. Inoffiziell, nicht vom Sodium-Team.</p>
   </div>
   <figure class="karte-szene">
     <canvas id="szene" role="img" aria-label="Basis von oben: Von der Kamera gehen Sichtlinien aus. Objekte hinter Wänden sind nur als Umriss zu sehen."></canvas>
@@ -132,93 +142,110 @@ footer p+p{margin-top:8px}
   </figure>
 </div></div>
 
-<section class="block" id="technik"><div class="innen">
-  <h2>So spart die Mod Arbeit</h2>
-  <p>Jede Technik hat ihren eigenen Schalter. Du entscheidest, was läuft.</p>
-  <div class="karten">
-    <article class="breit"><h3>Occlusion-Culling</h3><p>Prüft mit Sichtlinien, ob Entities und Block-Entities komplett hinter soliden Blöcken liegen. Das läuft in einem eigenen Hintergrund-Thread, der Render-Thread liest nur das Ergebnis. Durch Glas, Wasser, Laub und Zäune siehst du weiterhin alles.</p></article>
-    <article class="breit"><h3>Block-Entity-Culling</h3><p>Truhen, Schilder und Banner werden einzeln geprüft: Was außerhalb deines Sichtfelds oder zu weit weg ist, entfällt. Leuchtfeuer-Strahlen bleiben erhalten.</p></article>
-    <article><h3>Entity-Distanz-Culling</h3><p>Items, Pfeile, friedliche Tiere, Rahmen und Rüstungsständer verschwinden ab 48 Blöcken. Spieler, Monster und Bosse sind davon ausgenommen.</p></article>
-    <article><h3>Partikel-Culling</h3><p>Partikel ab 32 Blöcken Entfernung werden nicht gezeichnet. Wer Feuerwerk von weitem sehen will, stellt den Regler höher.</p></article>
-    <article><h3>Shader-Schutz</h3><p>Läuft mit Iris ein Shader, blendet die Mod vorsichtiger aus. Schatten verdeckter Objekte bleiben erhalten.</p></article>
-    <article class="breit"><h3>Licht, Redstone, Speicher</h3><p>Unnötige Licht-Prüfungen und doppelte Redstone-Rechnungen entfallen, das Ergebnis bleibt wie in Vanilla. Gleiche Blockformen liegen nur einmal im Speicher. Redstone wirkt nur im Einzelspieler und als LAN-Gastgeber.</p></article>
-    <article class="breit"><h3>Menü und FPS-Anzeige</h3><p>Jede Technik hat ihren Schalter, auf Deutsch und Englisch. Dafür brauchst du Mod Menu und Cloth Config. Oben links zeigt eine kleine Zeile FPS und RAM, auch sie lässt sich abschalten.</p></article>
+<section class="block" id="mods"><div class="innen">
+  <h2>Vier Mods, einzeln nutzbar</h2>
+  <p>Jede läuft für sich und hat ein eigenes Menü auf Deutsch und Englisch. Alle Techniken lassen sich dort einzeln abschalten.</p>
+  <div class="mods">
+    <article><img src="bilder/sodium-plus.png" width="72" height="72" alt=""><h3>Sodium+</h3><p class="art">Zeichnet nur, was du siehst</p><ul><li>Truhen, Schilder und Tiere hinter Wänden entfallen. Durch Glas, Wasser und Laub siehst du weiterhin alles.</li><li>Items, friedliche Tiere und Rüstungsständer verschwinden ab 48 Blöcken, Partikel ab 32. Spieler, Monster und Bosse bleiben immer sichtbar.</li><li>Kleine Anzeige für FPS und RAM oben links.</li></ul><a class="knopf neben" href="downloads/sodium-plus-26.2-2.1.0.jar" download>Sodium+ 2.1.0 (.jar)</a></article>
+    <article><img src="bilder/sodium-pro.png" width="72" height="72" alt=""><h3>Sodium Pro</h3><p class="art">Entlastet Prozessor und Speicher</p><ul><li>Licht und Redstone rechnen nichts doppelt, das Ergebnis bleibt wie in Vanilla.</li><li>Weit entfernte, friedliche Tiere suchen ihren Weg seltener.</li><li>Gleiche Blockformen liegen nur einmal im Speicher. Ist FerriteCore dabei, übernimmt das FerriteCore.</li></ul><a class="knopf neben" href="downloads/sodium-pro-26.2-2.0.1.jar" download>Sodium Pro 2.0.1 (.jar)</a></article>
+    <article><img src="bilder/sodium-plus-shaders.png" width="72" height="72" alt=""><h3>Sodium Shader</h3><p class="art">Mehr FPS mit Iris-Shadern</p><ul><li>Truhen, Schilder und Rahmen werfen nur in der Nähe Schatten, winzige Objekte wie liegende Items ab 16 Blöcken gar keinen.</li><li>Sammelt ein Shader farbiges Licht aus Objekten, lässt die Mod dort nichts weg.</li><li>Neue Chunks verteilen sich beim Rennen und Fliegen auf mehrere Bilder.</li></ul><a class="knopf neben" href="downloads/sodium-shader-26.2-1.0.1.jar" download>Sodium Shader 1.0.1 (.jar)</a></article>
+    <article><img src="bilder/sodium-frameguard.png" width="72" height="72" alt=""><h3>Sodium FrameGuard</h3><p class="art">Weniger Last in Lobbys und bei Rucklern</p><ul><li>Vier Profile stellen mit einem Klick alles passend ein.</li><li>Schwebende Texte und Item-Displays entfallen auf Servern ab 28 Blöcken, einstellbar von 8 bis 128. Große Hologramme bleiben länger sichtbar.</li><li>Rahmen und Gemälde entfallen ab 24 Blöcken, verdeckte Regenspritzer ganz.</li><li>Ist ein anderes Fenster aktiv, sinkt das Spiel auf 30 FPS.</li><li>Gibt alle 5 Minuten Skins frei, die niemand mehr benutzt.</li><li>Kleine Anzeige für FPS, 1%-Low und Ping, wenn du sie einschaltest.</li><li>Fallen die FPS unter dein Ziel, pausieren kurz Wetter, unwichtige Partikel und entfernte Block-Animationen.</li><li>Sendet nichts selbst und hält auf Servern keine Pakete zurück.</li></ul><a class="knopf neben" href="downloads/sodium-frameguard-26.2-1.2.1.jar" download>Sodium FrameGuard 1.2.1 (.jar)</a></article>
   </div>
+  <p class="hinweis">Redstone und Wegfindung wirken nur im Einzelspieler und als LAN-Gastgeber.</p>
+  <h3 class="profiltitel">Ein Klick statt vieler Regler</h3>
+  <p>Sodium FrameGuard hat ganz oben im Menü fertige Profile. Änderst du selbst einen Regler, gilt automatisch „Benutzerdefiniert“.</p>
+  <div class="tabelle"><table><thead><tr><th scope="col">Profil</th><th scope="col">Rahmen bis</th><th scope="col">Hologramme bis</th><th scope="col">Spielernamen bis</th></tr></thead><tbody>
+    <tr><td>Max FPS (2000+)</td><td>16 Blöcke</td><td>20 Blöcke</td><td>64 Blöcke</td></tr>
+    <tr><td>Server-Hub &amp; CityBuild</td><td>20 Blöcke</td><td>24 Blöcke</td><td>24 Blöcke</td></tr>
+    <tr><td>Shader-Safe (Iris)</td><td>24 Blöcke</td><td>28 Blöcke</td><td>64 Blöcke</td></tr>
+  </tbody></table></div>
+  <p class="hinweis">Die Profile stellen auch Sodium+ passend ein. „Shader-Safe“ hält den Shader-Schutz an, damit die Schatten verdeckter Objekte bleiben. Die Grenzen für Hologramme und Namen gelten nur auf Servern.</p>
 </div></section>
 
 <section class="block" id="fps"><div class="innen">
-  <h2>Gemessen in einer großen Basis</h2>
-  <p>Eine Basis mit fünf Räumen hintereinander, insgesamt 714 Truhen und rund 100 Tiere. Die Kamera steht im ersten Raum, der Rest liegt größtenteils hinter Wänden.</p>
-  <div class="diagramm" id="diagramm"><div id="balken"></div>
-    <details><summary>Werte als Tabelle</summary><div class="tabelle"><table><thead><tr><th scope="col">Aufbau</th><th scope="col">FPS im Schnitt</th><th scope="col">1%-Low-FPS</th></tr></thead><tbody id="tabelle"></tbody></table></div></details>
-    <div class="tipp" id="tipp" role="status"></div>
+  <h2>Bis zu 1.850 FPS in Basen, doppelte FPS in Hologramm-Lobbys</h2>
+  <p>Das sind die besten Fälle: Szenen mit sehr vielen Truhen oder Hologrammen. Wo wenig herumsteht, gewinnst du kaum etwas.</p>
+  <div class="diagramm" data-messung="alle"><h3>Sodium+, Sodium Pro und Sodium Shader in einer großen Basis</h3><div class="balken"></div></div>
+  <p class="messung">Dieselbe Basis mit 714 Truhen, fast alles hinter Wänden. Mit dem Modpack-Aufbau: Sodium 0.9.2, Iris 1.11.4, FerriteCore und ImmediatelyFast, einmal ohne und einmal mit diesen drei Mods, noch ohne Sodium FrameGuard. Radeon RX 6600, 1896 × 1146 Pixel, Sichtweite 12, je ein Durchlauf mit einer Vorabversion von Sodium Shader.</p>
+  <div class="diagramm" data-messung="lobby"><h3>Sodium FrameGuard in einer nachgebauten Server-Lobby</h3><div class="balken"></div></div>
+  <p class="messung">300 Hologramme, davon 200 weiter als 28 Blöcke entfernt, auf einem lokalen Paper-Server. Alle vier Mods installiert (FrameGuard 1.0.0), nur die Server-Funktionen von FrameGuard aus und an, Mittel aus mehreren abwechselnden Durchgängen, gerundet. Radeon RX 6600, ohne Shader. In Wald und Basis ohne Hologramme brachte FrameGuard keinen klaren Gewinn. Mit Anti-Cheats wie Grim, Vulcan oder Watchdog ist die Mod nicht getestet.</p>
+  <div class="diagramm" data-messung="basis"><h3>Sodium+ in einer großen Basis, ohne Shader</h3><div class="balken"></div></div>
+  <p class="messung">Fünf Räume hintereinander mit 714 Truhen und rund 100 Tieren, fast alles hinter Wänden. Radeon RX 6600, 1854 × 984 Pixel, Sodium 0.9.4, alle Schalter aus und an, gerundet. Gemessen mit einer Vorabversion, in der Sodium+ und Sodium Pro noch eine Mod waren. Im freien Gelände gab es keinen Gewinn: 1875 und 1877 FPS.</p>
+  <div class="diagramm" data-messung="shader"><h3>Sodium Shader in einem Lager, mit Shader</h3><div class="balken"></div></div>
+  <p class="messung">Ein Lager mit 410 Truhen, 205 Schildern und 300 liegenden Items. Radeon RX 6600, 1896 × 1146 Pixel, Sichtweite 8, Sodium 0.9.2, Iris 1.11.4, alle Schalter aus und an. Gemessen mit einer Vorabversion, die alle Schatten liegender Items wegließ. Jetzt entfallen sie erst ab 16 Blöcken, der Gewinn kann deshalb kleiner sein. Auf einer leeren Fläche brachte die Mod mit BSL nichts: 209 und 209 FPS.</p>
+  <div class="diagramm"><h3>Beim Rennen und Fliegen: im Schnitt über 1.340 FPS, noch ohne unsere Mods</h3>
+    <div class="tabelle"><table><thead><tr><th scope="col">Bewegung</th><th scope="col">FPS im Schnitt</th><th scope="col">1%-Low-FPS</th></tr></thead><tbody>
+      <tr><td>Stehen</td><td>1.542</td><td>517</td></tr>
+      <tr><td>Sprinten in neues Gelände</td><td>1.471</td><td>411</td></tr>
+      <tr><td>Schnelles Fliegen in neues Gelände</td><td>1.349</td><td>275</td></tr>
+    </tbody></table></div>
   </div>
-<p class="messung">Eigene Messung vom 31. Dezember 2026 mit der letzten Vorabversion vor 1.0.0, gerundet: Radeon RX 6600, 1854 × 984 Pixel, Sodium 0.9.4, alle Schalter der Mod aus und an. Die Werte schwanken von Lauf zu Lauf deutlich. Diese Szene liegt der Mod besonders, weil fast alles verdeckt ist. Im freien Gelände gab es keinen Gewinn (1875 und 1877 FPS), mit aktivem Shader auch keinen messbaren.</p>
+  <p class="messung">Das ist der Ausgangswert nur mit Sodium 0.9.2, ohne Shader. Der Schnitt bleibt selbst beim schnellen Fliegen in unentdecktes Gelände über 1.340 FPS, einzelne Bilder dauern aber deutlich länger. Mit den drei Mods ohne FrameGuard gab es hier keinen klaren Gewinn. Im direkten Vergleich ohne und mit Mods (1896 × 1026 Pixel, deshalb höhere Werte als in der Tabelle): Stehen 1.707 und 1.728, Sprinten 1.562 und 1.580, Fliegen 1.437 und 1.470 FPS. Das liegt im Bereich der normalen Schwankung. Dichter Wald, Radeon RX 6600, 1896 × 1146 Pixel, Sichtweite 12, ein Durchlauf.</p>
+  <p class="messung">Eigene Messungen vom 31. Dezember 2026. Die Werte schwanken von Lauf zu Lauf deutlich.</p>
 </div></section>
 
 <section class="block" id="installation"><div class="innen">
   <div lang="de" class="sprache">
   <h2>Installation</h2>
   <ol class="schritte">
-    <li><h3>Fabric installieren</h3><p>Installiere den <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> ab 0.19.3 für Minecraft 26.2.</p></li>
-    <li><h3>Mods ablegen</h3><p>Lade <a href="https://github.com/webmace/sodium-pro/releases/download/v1.0.0/sodium-pro-26.2-1.0.0.jar">Sodium Pro 1.0.0</a> herunter und leg die .jar-Datei in deinen <code>mods</code>-Ordner. Unter Windows ist das <code>%appdata%\.minecraft\mods</code>, unter Linux <code>~/.minecraft/mods</code>.</p></li>
-    <li><h3>Spiel starten</h3><p>Fertig, alles ist schon an. Für das Menü im Spiel legst du noch Fabric API, Mod Menu und Cloth Config dazu.</p></li>
+    <li><h3>Modpack laden</h3><p>Lade <a href="downloads/sodium-plus-suite-26.2.mrpack" download>sodium-plus-suite-26.2.mrpack</a> herunter. Fabric Loader 0.19.3, Sodium und Iris sind darin schon eingetragen.</p></li>
+    <li><h3>Importieren</h3><p>Öffne die Datei mit der <a href="https://modrinth.com/app">Modrinth App</a> oder importiere sie in Prism Launcher.</p></li>
+    <li><h3>Spiel starten</h3><p>Fertig, alles ist schon an. Einen Shader legst du selbst in den Ordner <code>shaderpacks</code>.</p></li>
   </ol>
-  <p class="hinweis">Sodium 0.9.4 ist optional, aber sehr zu empfehlen. Die Fabric API braucht nur das Menü, nicht die Mod selbst. EntityCulling macht Ähnliches, nutze nur eine der beiden Mods.</p>
+  <p class="hinweis">Lieber einzeln? Leg die .jar-Dateien in deinen <code>mods</code>-Ordner. Für die Menüs brauchst du Fabric API, Mod Menu und Cloth Config. Mit Iris 1.11.4 nimm Sodium 0.9.2, denn mit Sodium 0.9.4 startet es nicht. EntityCulling macht Ähnliches wie Sodium+, nutze nur eine der beiden Mods.</p>
   </div>
   <div lang="en" class="sprache">
   <h2>Installation (English)</h2>
   <ol class="schritte">
-    <li><h3>Install Fabric</h3><p>Install <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> 0.19.3 or newer for Minecraft 26.2.</p></li>
-    <li><h3>Add the mod</h3><p>Download <a href="https://github.com/webmace/sodium-pro/releases/download/v1.0.0/sodium-pro-26.2-1.0.0.jar">Sodium Pro 1.0.0</a> and put the .jar file into your <code>mods</code> folder. On Windows that is <code>%appdata%\.minecraft\mods</code>, on Linux <code>~/.minecraft/mods</code>.</p></li>
-    <li><h3>Start the game</h3><p>Done, everything is already on. For the in-game settings, also add Fabric API, Mod Menu and Cloth Config.</p></li>
+    <li><h3>Get the modpack</h3><p>Download <a href="downloads/sodium-plus-suite-26.2.mrpack" download>sodium-plus-suite-26.2.mrpack</a>. It already lists Fabric Loader 0.19.3, Sodium and Iris.</p></li>
+    <li><h3>Import it</h3><p>Open the file with the <a href="https://modrinth.com/app">Modrinth App</a> or import it into Prism Launcher.</p></li>
+    <li><h3>Start the game</h3><p>Done, everything is already on. Put a shader of your choice into the <code>shaderpacks</code> folder.</p></li>
   </ol>
-  <p class="hinweis">Sodium 0.9.4 is optional but highly recommended. Only the settings menu needs Fabric API, not the mod itself. EntityCulling does a similar job, so use only one of the two.</p>
+  <p class="hinweis">Prefer single mods? Put the .jar files into your <code>mods</code> folder. The settings menus need Fabric API, Mod Menu and Cloth Config. With Iris 1.11.4, use Sodium 0.9.2, because the game does not start with Sodium 0.9.4. EntityCulling does a similar job to Sodium+, so use only one of the two.</p>
   </div>
 </div></section>
 </main>
 
 <footer><div class="innen">
-  <p>Sodium Pro steht unter der MIT-Lizenz. Die Mod wurde mit KI (Claude) entwickelt.</p>
-  <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt und nicht mit ihnen verbunden. Sodium Pro gehört auch nicht zum Sodium-Projekt.</p>
+  <p>Sodium+ ist ein unabhängiges Community-Add-on und steht in keiner offiziellen Verbindung zum Sodium-Team (CaffeineMC).</p>
+  <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt und nicht mit ihnen verbunden.</p>
+  <p>Die vier Mods stehen unter der MIT-Lizenz.</p>
 </div></footer>
 
 <script>
 // ---- Hier anpassen ----
-const MESSUNG = [
-  {name: 'Nur Sodium', fps: 800, low: 380},
-  {name: 'Sodium + Sodium Pro', fps: 1850, low: 735, wir: true}
-];
+const MESSUNGEN = {
+  alle: [
+    ['Ohne Shader', [['Ohne die drei Mods', 695], ['Mit allen drei', 1645]]],
+    ['Mit Shader MakeUp', [['Ohne die drei Mods', 158], ['Mit allen drei', 335]]]
+  ],
+  lobby: [
+    ['FPS im Schnitt', [['Funktionen aus', 595], ['Funktionen an', 1250]]],
+    ['1%-Low-FPS (die langsamsten Bilder)', [['Funktionen aus', 280], ['Funktionen an', 475]]]
+  ],
+  basis: [
+    ['FPS im Schnitt', [['Nur Sodium', 800], ['Mit Sodium+', 1850]]],
+    ['1%-Low-FPS (die langsamsten Bilder)', [['Nur Sodium', 380], ['Mit Sodium+', 735]]]
+  ],
+  shader: [
+    ['Shader MakeUp', [['Ohne die Mod', 135], ['Mit Sodium Shader', 218]]],
+    ['Shader BSL', [['Ohne die Mod', 130], ['Mit Sodium Shader', 184]]]
+  ]
+};
 
-// ---- FPS-Balken ----
+// ---- FPS-Balken und Tabellen ----
 const zahl = n => n.toLocaleString('de-DE');
-const maximum = Math.max(...MESSUNG.map(m => m.fps));
-const balken = document.getElementById('balken'), tipp = document.getElementById('tipp'), diagramm = document.getElementById('diagramm');
-for (const [titel, feld] of [['FPS im Schnitt', 'fps'], ['1%-Low-FPS (die langsamsten Bilder)', 'low']]) {
-  const gruppe = document.createElement('div');
-  gruppe.className = 'gruppe';
-  gruppe.innerHTML = `<h3>${titel}</h3>`;
-  for (const m of MESSUNG) {
-    const zeile = document.createElement('div');
-    zeile.className = 'zeile' + (m.wir ? ' wir' : '');
-    zeile.tabIndex = 0;
-    zeile.innerHTML = `<span class="name">${m.name}</span><span class="spur"><i style="--anteil:${m[feld] / maximum}"></i><b>${zahl(m[feld])}</b></span>`;
-    const faktor = (m[feld] / MESSUNG[0][feld]).toLocaleString('de-DE', {maximumFractionDigits: 1, minimumFractionDigits: 1});
-    const zeigen = () => {
-      tipp.textContent = m === MESSUNG[0] ? `${m.name}: ${zahl(m[feld])} FPS` : `${m.name}: ${zahl(m[feld])} FPS, das ${faktor}-Fache von Sodium allein`;
-      const r = zeile.getBoundingClientRect(), d = diagramm.getBoundingClientRect();
-      tipp.style.top = (r.bottom - d.top + 4) + 'px';
-      tipp.style.right = '16px';
-      tipp.classList.add('an');
-    };
-    const weg = () => tipp.classList.remove('an');
-    zeile.addEventListener('pointerenter', zeigen); zeile.addEventListener('pointerleave', weg);
-    zeile.addEventListener('focus', zeigen); zeile.addEventListener('blur', weg);
-    gruppe.append(zeile);
+for (const [name, gruppen] of Object.entries(MESSUNGEN)) {
+  const kasten = document.querySelector(`[data-messung=${name}]`), balken = kasten.querySelector('.balken');
+  const maximum = Math.max(...gruppen.flatMap(([, w]) => w.map(x => x[1])));
+  const plus = w => `+${Math.round((w[1][1] / w[0][1] - 1) * 100)} %`;
+  for (const [titel, werte] of gruppen) {
+    balken.insertAdjacentHTML('beforeend', `<div class="gruppe"><h3>${titel}: ${plus(werte)}</h3>` + werte.map(([n, fps], i) =>
+      `<div class="zeile${i ? ' wir' : ''}"><span class="name">${n}</span><span class="spur"><i style="--anteil:${fps / maximum}"></i><b>${zahl(fps)}</b></span></div>`).join('') + '</div>');
   }
-  balken.append(gruppe);
+  kasten.insertAdjacentHTML('beforeend', `<details open><summary>Werte als Tabelle</summary><div class="tabelle"><table><thead><tr><th scope="col">Messung</th><th scope="col">${gruppen[0][1][0][0]}</th><th scope="col">${gruppen[0][1][1][0]}</th><th scope="col">Gewinn</th></tr></thead><tbody>` +
+    gruppen.map(([t, w]) => `<tr><td>${t}</td><td>${zahl(w[0][1])}</td><td>${zahl(w[1][1])}</td><td>${plus(w)}</td></tr>`).join('') + '</tbody></table></div></details>');
 }
-document.getElementById('tabelle').innerHTML = MESSUNG.map(m => `<tr><td>${m.name}</td><td>${zahl(m.fps)}</td><td>${zahl(m.low)}</td></tr>`).join('');
 
 // ---- Szene: Basis von oben mit echten Sichtlinien ----
 // # Wand, t Truhe, k Tier, g Glas
