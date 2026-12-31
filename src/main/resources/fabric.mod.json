@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "sodiumpro",
+  "version": "${version}",
+  "name": "Sodium Pro",
+  "description": "Speeds up light and redstone, throttles distant animals and saves memory. Unofficial, not made by the Sodium team.",
+  "authors": [
+    "vigo"
+  ],
+  "license": "MIT",
+  "icon": "assets/sodiumpro/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "modmenu": [
+      "de.vigo.sodiumpro.config.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "sodiumpro.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25"
+  },
+  "recommends": {
+    "modmenu": ">=20.0.0",
+    "cloth-config": ">=26.2"
+  },
+  "breaks": {
+    "becull": "*"
+  }
+}

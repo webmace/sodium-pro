@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="schein" cx="276" cy="262" r="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5a36" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#ff5a36" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="spur" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff7a45" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff7a45"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="96" fill="#171112"/>
+  <rect width="512" height="512" rx="96" fill="url(#schein)"/>
+
+  <!-- Geschwindigkeitslinien -->
+  <g fill="url(#spur)">
+    <rect x="34" y="204" width="88" height="16" rx="8"/>
+    <rect x="58" y="254" width="64" height="16" rx="8"/>
+    <rect x="22" y="304" width="100" height="16" rx="8"/>
+  </g>
+
+  <!-- Block -->
+  <path d="M288 88 436 173 288 258 140 173Z" fill="#ffb27a"/>
+  <path d="M140 173 288 258V428L140 343Z" fill="#e8452c"/>
+  <path d="M436 173 288 258V428L436 343Z" fill="#9c2318"/>
+
+  <!-- Einzelne Pixel auf den Flaechen -->
+  <path d="M214 130.500 251 151.750 214 173 177 151.750Z" fill="#ffd3ac"/>
+  <path d="M362 130.500 399 151.750 362 173 325 151.750Z" fill="#ff9450"/>
+  <path d="M140 258 177 279.250V321.750L140 300.500Z" fill="#ff6a45"/>
+  <path d="M177 321.750 214 343V385.500L177 364.250Z" fill="#c23320"/>
+  <path d="M436 215.500 399 236.750V279.250L436 258Z" fill="#bd3322"/>
+  <path d="M399 321.750 362 343V385.500L399 364.250Z" fill="#741710"/>
+
+  <!-- Zahnrad -->
+  <path d="M267.2 176.6 269.2 141.5 306.8 141.5 308.8 176.6 330.9 185.8 357.1 162.3 383.7 188.9 360.2 215.1 369.4 237.2 404.5 239.2 404.5 276.8 369.4 278.8 360.2 300.9 383.7 327.1 357.1 353.7 330.9 330.2 308.8 339.4 306.8 374.5 269.2 374.5 267.2 339.4 245.1 330.2 218.9 353.7 192.3 327.1 215.8 300.9 206.6 278.8 171.5 276.8 171.5 239.2 206.6 237.2 215.8 215.1 192.3 188.9 218.9 162.3 245.1 185.8Z M250 258a38 38 0 1 0 76 0a38 38 0 1 0 -76 0Z" fill="#fff8f2" fill-rule="evenodd" stroke="#171112" stroke-width="18" stroke-linejoin="round" paint-order="stroke"/>
+</svg>

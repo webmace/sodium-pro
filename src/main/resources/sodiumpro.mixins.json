@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "package": "de.vigo.sodiumpro.mixin",
+  "plugin": "de.vigo.sodiumpro.SodiumProMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "light.LightEngineMixin",
+    "light.SkyLightEngineMixin",
+    "logic.CollectingNeighborUpdaterMixin",
+    "logic.DefaultRedstoneWireEvaluatorMixin",
+    "logic.LevelChunkMixin",
+    "logic.LevelMixin",
+    "logic.PathNavigationMixin",
+    "memory.BlockMixin",
+    "memory.BlockStateBaseMixin",
+    "memory.BlockStateCacheMixin",
+    "memory.StateHolderMixin",
+    "memory.VoxelShapeAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

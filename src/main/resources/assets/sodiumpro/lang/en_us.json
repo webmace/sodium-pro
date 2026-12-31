@@ -1,0 +1,17 @@
+{
+  "modmenu.nameTranslation.sodiumpro": "Sodium Pro",
+  "modmenu.descriptionTranslation.sodiumpro": "Speeds up light and redstone, throttles distant animals and saves memory. Unofficial, not made by the Sodium team.",
+  "sodiumpro.config.title": "Sodium Pro Settings",
+  "sodiumpro.config.category": "Engine",
+  "sodiumpro.config.blocks": "%s blocks",
+  "sodiumpro.config.light_optimization": "Faster Light Updates",
+  "sodiumpro.config.light_optimization.tooltip": "Skips light checks when the light cannot change and remembers more neighboring chunks.",
+  "sodiumpro.config.redstone_cache": "Redstone Cache",
+  "sodiumpro.config.redstone_cache.tooltip": "Avoids calculating the signal strength of redstone wires repeatedly. Behavior and update order stay vanilla.",
+  "sodiumpro.config.pathfinding_throttle": "Throttle Pathfinding",
+  "sodiumpro.config.pathfinding_throttle.tooltip": "Distant passive, idle animals only run expensive pathfinding steps every 4th tick. Only affects singleplayer and LAN hosts.",
+  "sodiumpro.config.pathfinding_distance": "Pathfinding Distance",
+  "sodiumpro.config.pathfinding_distance.tooltip": "Throttling starts at this distance from the nearest player.",
+  "sodiumpro.config.memory_deduplication": "Memory Deduplication (Anti-Stutter)",
+  "sodiumpro.config.memory_deduplication.tooltip": "Equal block shapes, hitboxes and properties are stored only once. Requires a restart. Automatically off with FerriteCore."
+}
