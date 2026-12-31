@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sodium+ Suite – vier FPS-Mods für Minecraft 26.2</title>
-<meta name="description" content="Sodium+, Sodium Pro, Sodium Shader und Sodium FrameGuard: vier Fabric-Mods für Minecraft 26.2, einzeln oder als fertiges Modpack.">
+<title>Sodium+ Suite – fünf FPS-Mods für Minecraft 26.2</title>
+<meta name="description" content="Sodium+, Sodium Pro, Sodium Shader, Sodium FrameGuard und Sodium PvP: fünf Fabric-Mods für Minecraft 26.2, einzeln oder als fertiges Modpack.">
 <style>
 :root{
   color-scheme:dark;
@@ -107,6 +107,7 @@ footer p+p{margin-top:8px}
 .mods{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
 .mods article{background:var(--flaeche);border-radius:8px;padding:24px;display:flex;flex-direction:column}
 .mods img{display:block;margin-bottom:16px}
+.mods article:last-child:nth-child(odd){grid-column:1/-1}
 .mods h3{font-size:1.3rem;margin-bottom:4px}
 .mods .art{color:var(--fackel-hell);font-size:.92rem;margin-bottom:12px}
 .mods ul{margin:0 0 22px;padding-left:18px;color:var(--leise);font-size:.98rem;line-height:1.55}
@@ -128,13 +129,13 @@ footer p+p{margin-top:8px}
 <div class="hero"><div class="innen">
   <div>
     <h1>Sodium+</h1>
-    <p class="slogan">Vier kleine Mods für mehr FPS: Sodium+ blendet Verdecktes aus, Sodium Pro entlastet den Prozessor, Sodium Shader macht Schatten günstiger, Sodium FrameGuard hilft in vollen Lobbys.</p>
+    <p class="slogan">Fünf kleine Mods für mehr FPS: Sodium+ blendet Verdecktes aus, Sodium Pro entlastet den Prozessor, Sodium Shader macht Schatten günstiger, Sodium FrameGuard hilft in vollen Lobbys, Sodium PvP in vollen Kämpfen.</p>
     <ul class="badges" aria-label="Kompatibilität"><li>MC 26.2</li><li>Fabric</li><li>Für Sodium und Iris</li></ul>
     <div class="knoepfe">
-      <a class="knopf haupt" href="downloads/sodium-plus-suite-26.2.mrpack" download>Modpack laden (.mrpack)</a>
+      <a class="knopf haupt" href="https://github.com/webmace/sodium-pro/releases/download/suite-1.2.0/sodium-plus-suite-26.2.mrpack" download>Modpack laden (.mrpack)</a>
       <a class="knopf neben" href="#mods">Einzelne Mods</a>
     </div>
-    <p class="hinweis">Das Modpack enthält alle vier Mods, Sodium, Iris und alles Weitere. Inoffiziell, nicht vom Sodium-Team.</p>
+    <p class="hinweis">Das Modpack enthält alle fünf Mods, Sodium, Iris und alles Weitere. Inoffiziell, nicht vom Sodium-Team.</p>
   </div>
   <figure class="karte-szene">
     <canvas id="szene" role="img" aria-label="Basis von oben: Von der Kamera gehen Sichtlinien aus. Objekte hinter Wänden sind nur als Umriss zu sehen."></canvas>
@@ -143,13 +144,14 @@ footer p+p{margin-top:8px}
 </div></div>
 
 <section class="block" id="mods"><div class="innen">
-  <h2>Vier Mods, einzeln nutzbar</h2>
+  <h2>Fünf Mods, einzeln nutzbar</h2>
   <p>Jede läuft für sich und hat ein eigenes Menü auf Deutsch und Englisch. Alle Techniken lassen sich dort einzeln abschalten.</p>
   <div class="mods">
-    <article><img src="bilder/sodium-plus.png" width="72" height="72" alt=""><h3>Sodium+</h3><p class="art">Zeichnet nur, was du siehst</p><ul><li>Truhen, Schilder und Tiere hinter Wänden entfallen. Durch Glas, Wasser und Laub siehst du weiterhin alles.</li><li>Items, friedliche Tiere und Rüstungsständer verschwinden ab 48 Blöcken, Partikel ab 32. Spieler, Monster und Bosse bleiben immer sichtbar.</li><li>Kleine Anzeige für FPS und RAM oben links.</li></ul><a class="knopf neben" href="downloads/sodium-plus-26.2-2.1.0.jar" download>Sodium+ 2.1.0 (.jar)</a></article>
-    <article><img src="bilder/sodium-pro.png" width="72" height="72" alt=""><h3>Sodium Pro</h3><p class="art">Entlastet Prozessor und Speicher</p><ul><li>Licht und Redstone rechnen nichts doppelt, das Ergebnis bleibt wie in Vanilla.</li><li>Weit entfernte, friedliche Tiere suchen ihren Weg seltener.</li><li>Gleiche Blockformen liegen nur einmal im Speicher. Ist FerriteCore dabei, übernimmt das FerriteCore.</li></ul><a class="knopf neben" href="downloads/sodium-pro-26.2-2.0.1.jar" download>Sodium Pro 2.0.1 (.jar)</a></article>
-    <article><img src="bilder/sodium-plus-shaders.png" width="72" height="72" alt=""><h3>Sodium Shader</h3><p class="art">Mehr FPS mit Iris-Shadern</p><ul><li>Truhen, Schilder und Rahmen werfen nur in der Nähe Schatten, winzige Objekte wie liegende Items ab 16 Blöcken gar keinen.</li><li>Sammelt ein Shader farbiges Licht aus Objekten, lässt die Mod dort nichts weg.</li><li>Neue Chunks verteilen sich beim Rennen und Fliegen auf mehrere Bilder.</li></ul><a class="knopf neben" href="downloads/sodium-shader-26.2-1.0.1.jar" download>Sodium Shader 1.0.1 (.jar)</a></article>
-    <article><img src="bilder/sodium-frameguard.png" width="72" height="72" alt=""><h3>Sodium FrameGuard</h3><p class="art">Weniger Last in Lobbys und bei Rucklern</p><ul><li>Vier Profile stellen mit einem Klick alles passend ein.</li><li>Schwebende Texte und Item-Displays entfallen auf Servern ab 28 Blöcken, einstellbar von 8 bis 128. Große Hologramme bleiben länger sichtbar.</li><li>Rahmen und Gemälde entfallen ab 24 Blöcken, verdeckte Regenspritzer ganz.</li><li>Ist ein anderes Fenster aktiv, sinkt das Spiel auf 30 FPS.</li><li>Gibt alle 5 Minuten Skins frei, die niemand mehr benutzt.</li><li>Kleine Anzeige für FPS, 1%-Low und Ping, wenn du sie einschaltest.</li><li>Fallen die FPS unter dein Ziel, pausieren kurz Wetter, unwichtige Partikel und entfernte Block-Animationen.</li><li>Sendet nichts selbst und hält auf Servern keine Pakete zurück.</li></ul><a class="knopf neben" href="downloads/sodium-frameguard-26.2-1.2.1.jar" download>Sodium FrameGuard 1.2.1 (.jar)</a></article>
+    <article><img src="bilder/sodium-plus.png" width="72" height="72" alt=""><h3>Sodium+</h3><p class="art">Zeichnet nur, was du siehst</p><ul><li>Truhen, Schilder und Tiere hinter Wänden entfallen. Durch Glas, Wasser und Laub siehst du weiterhin alles.</li><li>Items, friedliche Tiere und Rüstungsständer verschwinden ab 48 Blöcken, Partikel ab 32. Spieler, Monster und Bosse bleiben immer sichtbar.</li><li>Kleine Anzeige für FPS und RAM oben links.</li></ul><a class="knopf neben" href="https://github.com/webmace/sodium-pro/releases/download/suite-1.2.0/sodium-plus-26.2-2.1.0.jar" download>Sodium+ 2.1.0 (.jar)</a></article>
+    <article><img src="bilder/sodium-pro.png" width="72" height="72" alt=""><h3>Sodium Pro</h3><p class="art">Entlastet Prozessor und Speicher</p><ul><li>Licht und Redstone rechnen nichts doppelt, das Ergebnis bleibt wie in Vanilla.</li><li>Weit entfernte, friedliche Tiere suchen ihren Weg seltener.</li><li>Gleiche Blockformen liegen nur einmal im Speicher. Ist FerriteCore dabei, übernimmt das FerriteCore.</li></ul><a class="knopf neben" href="https://github.com/webmace/sodium-pro/releases/download/suite-1.2.0/sodium-pro-26.2-2.0.1.jar" download>Sodium Pro 2.0.1 (.jar)</a></article>
+    <article><img src="bilder/sodium-plus-shaders.png" width="72" height="72" alt=""><h3>Sodium Shader</h3><p class="art">Mehr FPS mit Iris-Shadern</p><ul><li>Truhen, Schilder und Rahmen werfen nur in der Nähe Schatten, winzige Objekte wie liegende Items ab 16 Blöcken gar keinen.</li><li>Sammelt ein Shader farbiges Licht aus Objekten, lässt die Mod dort nichts weg.</li><li>Neue Chunks verteilen sich beim Rennen und Fliegen auf mehrere Bilder.</li></ul><a class="knopf neben" href="https://github.com/webmace/sodium-pro/releases/download/suite-1.2.0/sodium-shader-26.2-1.0.1.jar" download>Sodium Shader 1.0.1 (.jar)</a></article>
+    <article><img src="bilder/sodium-frameguard.png" width="72" height="72" alt=""><h3>Sodium FrameGuard</h3><p class="art">Weniger Last in Lobbys und bei Rucklern</p><ul><li>Vier Profile stellen mit einem Klick alles passend ein.</li><li>Schwebende Texte und Item-Displays entfallen auf Servern ab 28 Blöcken, einstellbar von 8 bis 128. Große Hologramme bleiben länger sichtbar.</li><li>Rahmen und Gemälde entfallen ab 24 Blöcken, verdeckte Regenspritzer ganz.</li><li>Ist ein anderes Fenster aktiv, sinkt das Spiel auf 30 FPS.</li><li>Gibt alle 5 Minuten Skins frei, die niemand mehr benutzt.</li><li>Kleine Anzeige für FPS, 1%-Low und Ping, wenn du sie einschaltest.</li><li>Fallen die FPS unter dein Ziel, pausieren kurz Wetter, unwichtige Partikel und entfernte Block-Animationen.</li><li>Sendet nichts selbst und hält auf Servern keine Pakete zurück.</li></ul><a class="knopf neben" href="https://github.com/webmace/sodium-pro/releases/download/suite-1.2.0/sodium-frameguard-26.2-1.2.1.jar" download>Sodium FrameGuard 1.2.1 (.jar)</a></article>
+    <article><img src="bilder/sodium-pvp.png" width="72" height="72" alt=""><h3>Sodium PvP</h3><p class="art">Mehr FPS in vollen Kämpfen</p><ul><li>Verzauberte Rüstung und Items werden leicht violett gefärbt, statt sie für den Schimmer doppelt zu zeichnen. Schilde und Dreizacke verlieren den Schimmer.</li><li>Höchstens 5 Partikel pro Schlag, deine eigenen Trankwirbel verschwinden im Kampf.</li><li>Steckende Pfeile entfallen ab 16 Blöcken. Sind es mehr als 25, entfallen alle.</li><li>Blendet alles hinter deinem Rücken aus, außer im Umkreis von 4,5 Blöcken. Minecraft und Sodium+ lassen dort das meiste schon weg, der Gewinn ist deshalb oft null.</li><li>Entfernte Spieler werden einfacher gezeichnet, wenn mindestens 12 andere geladen sind. Rüstung und Namen bleiben.</li><li>Kleine Anzeige für FPS, Klicks pro Sekunde und Ping.</li><li>Sendet nichts und ändert weder Hitboxen noch Reichweite. Mit Anti-Cheats nicht getestet.</li></ul><a class="knopf neben" href="https://github.com/webmace/sodium-pro/releases/download/suite-1.2.0/sodium-pvp-26.2-1.2.0.jar" download>Sodium PvP 1.2.0 (.jar)</a></article>
   </div>
   <p class="hinweis">Redstone und Wegfindung wirken nur im Einzelspieler und als LAN-Gastgeber.</p>
   <h3 class="profiltitel">Ein Klick statt vieler Regler</h3>
@@ -168,7 +170,9 @@ footer p+p{margin-top:8px}
   <div class="diagramm" data-messung="alle"><h3>Sodium+, Sodium Pro und Sodium Shader in einer großen Basis</h3><div class="balken"></div></div>
   <p class="messung">Dieselbe Basis mit 714 Truhen, fast alles hinter Wänden. Mit dem Modpack-Aufbau: Sodium 0.9.2, Iris 1.11.4, FerriteCore und ImmediatelyFast, einmal ohne und einmal mit diesen drei Mods, noch ohne Sodium FrameGuard. Radeon RX 6600, 1896 × 1146 Pixel, Sichtweite 12, je ein Durchlauf mit einer Vorabversion von Sodium Shader.</p>
   <div class="diagramm" data-messung="lobby"><h3>Sodium FrameGuard in einer nachgebauten Server-Lobby</h3><div class="balken"></div></div>
-  <p class="messung">300 Hologramme, davon 200 weiter als 28 Blöcke entfernt, auf einem lokalen Paper-Server. Alle vier Mods installiert (FrameGuard 1.0.0), nur die Server-Funktionen von FrameGuard aus und an, Mittel aus mehreren abwechselnden Durchgängen, gerundet. Radeon RX 6600, ohne Shader. In Wald und Basis ohne Hologramme brachte FrameGuard keinen klaren Gewinn. Mit Anti-Cheats wie Grim, Vulcan oder Watchdog ist die Mod nicht getestet.</p>
+  <p class="messung">300 Hologramme, davon 200 weiter als 28 Blöcke entfernt, auf einem lokalen Paper-Server. Die ersten vier Mods installiert (FrameGuard 1.0.0), nur die Server-Funktionen von FrameGuard aus und an, Mittel aus mehreren abwechselnden Durchgängen, gerundet. Radeon RX 6600, ohne Shader. In Wald und Basis ohne Hologramme brachte FrameGuard keinen klaren Gewinn. Mit Anti-Cheats wie Grim, Vulcan oder Watchdog ist die Mod nicht getestet.</p>
+  <div class="diagramm" data-messung="kampf"><h3>Sodium PvP im Nahkampf</h3><div class="balken"></div></div>
+  <p class="messung">Übungsgegner in verzauberter Netherit-Rüstung mit Besatz, laufend kritische Treffer, eigene Welt. Alle fünf Mods installiert, nur Schimmer, Partikel und Zwischenspeicher von Sodium PvP aus und an (Version 1.1.0, Glanz-Stärke 100 %). Radeon RX 6600, 1896 × 1146 Pixel, ohne Shader, Mittelwert (Median) aus vier Durchgängen.</p>
   <div class="diagramm" data-messung="basis"><h3>Sodium+ in einer großen Basis, ohne Shader</h3><div class="balken"></div></div>
   <p class="messung">Fünf Räume hintereinander mit 714 Truhen und rund 100 Tieren, fast alles hinter Wänden. Radeon RX 6600, 1854 × 984 Pixel, Sodium 0.9.4, alle Schalter aus und an, gerundet. Gemessen mit einer Vorabversion, in der Sodium+ und Sodium Pro noch eine Mod waren. Im freien Gelände gab es keinen Gewinn: 1875 und 1877 FPS.</p>
   <div class="diagramm" data-messung="shader"><h3>Sodium Shader in einem Lager, mit Shader</h3><div class="balken"></div></div>
@@ -188,7 +192,7 @@ footer p+p{margin-top:8px}
   <div lang="de" class="sprache">
   <h2>Installation</h2>
   <ol class="schritte">
-    <li><h3>Modpack laden</h3><p>Lade <a href="downloads/sodium-plus-suite-26.2.mrpack" download>sodium-plus-suite-26.2.mrpack</a> herunter. Fabric Loader 0.19.3, Sodium und Iris sind darin schon eingetragen.</p></li>
+    <li><h3>Modpack laden</h3><p>Lade <a href="https://github.com/webmace/sodium-pro/releases/download/suite-1.2.0/sodium-plus-suite-26.2.mrpack" download>sodium-plus-suite-26.2.mrpack</a> herunter. Fabric Loader 0.19.3, Sodium und Iris sind darin schon eingetragen.</p></li>
     <li><h3>Importieren</h3><p>Öffne die Datei mit der <a href="https://modrinth.com/app">Modrinth App</a> oder importiere sie in Prism Launcher.</p></li>
     <li><h3>Spiel starten</h3><p>Fertig, alles ist schon an. Einen Shader legst du selbst in den Ordner <code>shaderpacks</code>.</p></li>
   </ol>
@@ -197,7 +201,7 @@ footer p+p{margin-top:8px}
   <div lang="en" class="sprache">
   <h2>Installation (English)</h2>
   <ol class="schritte">
-    <li><h3>Get the modpack</h3><p>Download <a href="downloads/sodium-plus-suite-26.2.mrpack" download>sodium-plus-suite-26.2.mrpack</a>. It already lists Fabric Loader 0.19.3, Sodium and Iris.</p></li>
+    <li><h3>Get the modpack</h3><p>Download <a href="https://github.com/webmace/sodium-pro/releases/download/suite-1.2.0/sodium-plus-suite-26.2.mrpack" download>sodium-plus-suite-26.2.mrpack</a>. It already lists Fabric Loader 0.19.3, Sodium and Iris.</p></li>
     <li><h3>Import it</h3><p>Open the file with the <a href="https://modrinth.com/app">Modrinth App</a> or import it into Prism Launcher.</p></li>
     <li><h3>Start the game</h3><p>Done, everything is already on. Put a shader of your choice into the <code>shaderpacks</code> folder.</p></li>
   </ol>
@@ -209,7 +213,7 @@ footer p+p{margin-top:8px}
 <footer><div class="innen">
   <p>Sodium+ ist ein unabhängiges Community-Add-on und steht in keiner offiziellen Verbindung zum Sodium-Team (CaffeineMC).</p>
   <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt und nicht mit ihnen verbunden.</p>
-  <p>Die vier Mods stehen unter der MIT-Lizenz.</p>
+  <p>Die fünf Mods stehen unter der MIT-Lizenz.</p>
 </div></footer>
 
 <script>
@@ -222,6 +226,10 @@ const MESSUNGEN = {
   lobby: [
     ['FPS im Schnitt', [['Funktionen aus', 595], ['Funktionen an', 1250]]],
     ['1%-Low-FPS (die langsamsten Bilder)', [['Funktionen aus', 280], ['Funktionen an', 475]]]
+  ],
+  kampf: [
+    ['Sechs Gegner', [['Funktionen aus', 1175], ['Funktionen an', 1518]]],
+    ['Ein Gegner', [['Funktionen aus', 1642], ['Funktionen an', 1726]]]
   ],
   basis: [
     ['FPS im Schnitt', [['Nur Sodium', 800], ['Mit Sodium+', 1850]]],
