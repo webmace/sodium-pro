@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "becull",
+  "version": "${version}",
+  "name": "Sodium Pro",
+  "description": "Skips rendering what you cannot see and speeds up light and redstone. Unofficial, not made by the Sodium team.",
+  "authors": [
+    "vigo"
+  ],
+  "license": "MIT",
+  "icon": "assets/becull/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "de.vigo.becull.BecullClient"
+    ],
+    "modmenu": [
+      "de.vigo.becull.config.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "becull.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25"
+  },
+  "recommends": {
+    "modmenu": ">=20.0.0",
+    "cloth-config": ">=26.2"
+  },
+  "contact": {
+    "homepage": "https://webmace.github.io/sodium-pro/",
+    "sources": "https://github.com/webmace/sodium-pro",
+    "issues": "https://github.com/webmace/sodium-pro/issues"
+  }
+}

@@ -1,0 +1,32 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+version = project.mod_version
+group = 'de.vigo'
+base { archivesName = 'sodium-pro-26.2' }
+repositories {
+    maven { name = 'TerraformersMC'; url = 'https://maven.terraformersmc.com/releases/' }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me/' }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    // Nur zum Kompilieren: beide Mods sind im Spiel optional.
+    compileOnly("com.terraformersmc:modmenu:${project.modmenu_version}") { transitive = false }
+    compileOnly("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}") { transitive = false }
+    // Fuer den Testlauf (runClient), landet nicht im fertigen Jar.
+    runtimeOnly("com.terraformersmc:modmenu:${project.modmenu_version}") { transitive = false }
+    runtimeOnly("me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}") { transitive = false }
+}
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(27) }
+}
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+jar { from 'LICENSE' }

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sodium Pro – Culling-Mod für Minecraft 26.2</title>
+<meta name="description" content="Fabric-Mod für Minecraft 26.2: rendert keine Truhen, Tiere und Partikel, die du gerade nicht siehst. Läuft mit Sodium.">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#15171b; --flaeche:#1d2026; --stein:#363b45; --linie:#2e333c;
+  --text:#eceae4; --leise:#a5a9b2; --fackel:#f4a83c; --fackel-hell:#ffc269; --auf-fackel:#1b1306;
+  --balken:#7b8290;
+  --breite:1120px;
+  --zahl:ui-monospace,"Cascadia Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+a{color:var(--fackel-hell)}
+:focus-visible{outline:3px solid var(--fackel-hell);outline-offset:3px}
+.innen{max-width:var(--breite);margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,4vw,2.4rem)}
+p{margin:0;max-width:62ch}
+
+header{padding:22px 0}
+header .innen{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.marke{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none}
+nav{display:flex;gap:22px}
+nav a{color:var(--leise);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--text)}
+
+.hero{padding:26px 0 72px}
+.hero .innen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,5.2rem);letter-spacing:-.045em}
+.slogan{font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.45;color:var(--text);margin:18px 0 20px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 30px}
+.badges li{border:1px solid var(--stein);border-radius:4px;padding:3px 10px;font-size:.88rem;color:var(--leise)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 20px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:background .15s,border-color .15s}
+.knopf.haupt{background:var(--fackel);color:var(--auf-fackel)}
+.knopf.haupt:hover{background:var(--fackel-hell)}
+.knopf.neben{border-color:var(--stein);color:var(--text)}
+.knopf.neben:hover{border-color:var(--leise)}
+.knopf[aria-disabled=true]{color:var(--leise);cursor:not-allowed}
+.hinweis{font-size:.9rem;color:var(--leise);margin-top:14px}
+
+.karte-szene{margin:0}
+.karte-szene canvas{display:block;width:100%;aspect-ratio:30/20;background:#101215;border-radius:8px;touch-action:pan-y;cursor:crosshair}
+.karte-szene figcaption{display:flex;justify-content:space-between;gap:20px;margin-top:12px;font-size:.92rem;color:var(--leise)}
+.zaehler{font-family:var(--zahl);color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+section.block{padding:72px 0;border-top:1px solid var(--linie)}
+.block>.innen>p{color:var(--leise);margin-top:14px}
+.karten{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:36px}
+.karten article{grid-column:span 2;background:var(--flaeche);border-radius:8px;padding:24px}
+.karten article.breit{grid-column:span 3}
+.karten h3{font-size:1.18rem;margin-bottom:10px}
+.karten p{color:var(--leise);font-size:.98rem;line-height:1.55}
+
+.diagramm{background:var(--flaeche);border-radius:8px;padding:28px;margin-top:36px;position:relative}
+.diagramm h3{font-size:1.05rem;letter-spacing:0;margin-bottom:16px}
+.diagramm .gruppe+.gruppe{margin-top:34px}
+.zeile{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center;padding:7px 0;border-radius:4px}
+.zeile:hover,.zeile:focus-visible{background:rgba(255,255,255,.035)}
+.zeile .name{font-size:.96rem}
+.spur{display:flex;align-items:center;gap:10px;border-left:1px solid var(--stein);height:24px}
+.spur i{display:block;height:22px;border-radius:0 4px 4px 0;background:var(--balken);width:calc((100% - 74px)*var(--anteil))}
+.zeile.wir .spur i{background:var(--fackel)}
+.zeile.wir .name{font-weight:700}
+.spur b{font-family:var(--zahl);font-weight:600;font-variant-numeric:tabular-nums}
+.tipp{position:absolute;pointer-events:none;background:#0e1013;border:1px solid var(--stein);border-radius:6px;padding:8px 12px;font-size:.88rem;opacity:0;transition:opacity .12s;z-index:2;max-width:260px}
+.tipp.an{opacity:1}
+details{margin-top:26px;color:var(--leise);font-size:.95rem}
+summary{cursor:pointer;color:var(--text)}
+.tabelle{overflow-x:auto}
+table{border-collapse:collapse;margin-top:12px;min-width:420px}
+th,td{text-align:left;padding:7px 22px 7px 0;border-bottom:1px solid var(--linie)}
+td+td,th+th{text-align:right;font-variant-numeric:tabular-nums}
+.block .messung{font-size:.95rem;margin-top:22px}
+
+.sprache+.sprache{margin-top:64px}
+.schritte{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.schritte li{counter-increment:s;border-top:3px solid var(--fackel);padding-top:18px}
+.schritte h3{font-size:1.15rem;margin-bottom:8px}
+.schritte h3::before{content:counter(s) ". "}
+.schritte p{color:var(--leise);font-size:.98rem}
+code{font-family:var(--zahl);font-size:.9em;color:var(--text);overflow-wrap:anywhere}
+
+footer{border-top:1px solid var(--linie);padding:32px 0 48px;color:var(--leise);font-size:.9rem}
+footer p+p{margin-top:8px}
+
+@media (max-width:900px){
+  .hero .innen{grid-template-columns:minmax(0,1fr);gap:36px}
+  .karten article,.karten article.breit{grid-column:span 3}
+  .schritte{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  nav a:not(:last-child){display:none}
+  .knopf{width:100%}
+  .karten article,.karten article.breit,.karten article:last-child{grid-column:span 6}
+  .diagramm{padding:20px 16px}
+  .zeile{grid-template-columns:1fr;gap:4px}
+  .karte-szene figcaption{flex-direction:column;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header><div class="innen">
+  <a class="marke" href="#start">Sodium Pro</a>
+  <nav aria-label="Seite"><a href="#technik">Technik</a><a href="#fps">FPS-Vergleich</a><a href="#installation">Installation</a></nav>
+</div></header>
+
+<main id="start">
+<div class="hero"><div class="innen">
+  <div>
+    <h1>Sodium Pro</h1>
+    <p class="slogan">Was du nicht siehst, kostet keine FPS. Truhen und Tiere hinter Wänden werden gar nicht erst gezeichnet.</p>
+    <ul class="badges" aria-label="Kompatibilität"><li>MC 26.2</li><li>Fabric</li><li>Sodium Compatible</li></ul>
+    <div class="knoepfe">
+      <a class="knopf haupt" href="https://github.com/webmace/sodium-pro/releases/download/v1.0.0/sodium-pro-26.2-1.0.0.jar">Download für 26.2 (.jar)</a>
+      <a class="knopf neben" href="https://github.com/webmace/sodium-pro">Quellcode auf GitHub</a>
+    </div>
+    <p class="hinweis">Version 1.0.0. Inoffizielle Mod, nicht vom Sodium-Team.</p>
+  </div>
+  <figure class="karte-szene">
+    <canvas id="szene" role="img" aria-label="Basis von oben: Von der Kamera gehen Sichtlinien aus. Objekte hinter Wänden sind nur als Umriss zu sehen."></canvas>
+    <figcaption><span>Beweg die Maus durch die Basis: Nur Gefülltes wird gerendert.</span><span class="zaehler" id="zaehler"></span></figcaption>
+  </figure>
+</div></div>
+
+<section class="block" id="technik"><div class="innen">
+  <h2>So spart die Mod Arbeit</h2>
+  <p>Jede Technik hat ihren eigenen Schalter. Du entscheidest, was läuft.</p>
+  <div class="karten">
+    <article class="breit"><h3>Occlusion-Culling</h3><p>Prüft mit Sichtlinien, ob Entities und Block-Entities komplett hinter soliden Blöcken liegen. Das läuft in einem eigenen Hintergrund-Thread, der Render-Thread liest nur das Ergebnis. Durch Glas, Wasser, Laub und Zäune siehst du weiterhin alles.</p></article>
+    <article class="breit"><h3>Block-Entity-Culling</h3><p>Truhen, Schilder und Banner werden einzeln geprüft: Was außerhalb deines Sichtfelds oder zu weit weg ist, entfällt. Leuchtfeuer-Strahlen bleiben erhalten.</p></article>
+    <article><h3>Entity-Distanz-Culling</h3><p>Items, Pfeile, friedliche Tiere, Rahmen und Rüstungsständer verschwinden ab 48 Blöcken. Spieler, Monster und Bosse sind davon ausgenommen.</p></article>
+    <article><h3>Partikel-Culling</h3><p>Partikel ab 32 Blöcken Entfernung werden nicht gezeichnet. Wer Feuerwerk von weitem sehen will, stellt den Regler höher.</p></article>
+    <article><h3>Shader-Schutz</h3><p>Läuft mit Iris ein Shader, blendet die Mod vorsichtiger aus. Schatten verdeckter Objekte bleiben erhalten.</p></article>
+    <article class="breit"><h3>Licht, Redstone, Speicher</h3><p>Unnötige Licht-Prüfungen und doppelte Redstone-Rechnungen entfallen, das Ergebnis bleibt wie in Vanilla. Gleiche Blockformen liegen nur einmal im Speicher. Redstone wirkt nur im Einzelspieler und als LAN-Gastgeber.</p></article>
+    <article class="breit"><h3>Menü und FPS-Anzeige</h3><p>Jede Technik hat ihren Schalter, auf Deutsch und Englisch. Dafür brauchst du Mod Menu und Cloth Config. Oben links zeigt eine kleine Zeile FPS und RAM, auch sie lässt sich abschalten.</p></article>
+  </div>
+</div></section>
+
+<section class="block" id="fps"><div class="innen">
+  <h2>Gemessen in einer großen Basis</h2>
+  <p>Eine Basis mit fünf Räumen hintereinander, insgesamt 714 Truhen und rund 100 Tiere. Die Kamera steht im ersten Raum, der Rest liegt größtenteils hinter Wänden.</p>
+  <div class="diagramm" id="diagramm"><div id="balken"></div>
+    <details><summary>Werte als Tabelle</summary><div class="tabelle"><table><thead><tr><th scope="col">Aufbau</th><th scope="col">FPS im Schnitt</th><th scope="col">1%-Low-FPS</th></tr></thead><tbody id="tabelle"></tbody></table></div></details>
+    <div class="tipp" id="tipp" role="status"></div>
+  </div>
+<p class="messung">Eigene Messung vom 31. Dezember 2026 mit der letzten Vorabversion vor 1.0.0, gerundet: Radeon RX 6600, 1854 × 984 Pixel, Sodium 0.9.4, alle Schalter der Mod aus und an. Die Werte schwanken von Lauf zu Lauf deutlich. Diese Szene liegt der Mod besonders, weil fast alles verdeckt ist. Im freien Gelände gab es keinen Gewinn (1875 und 1877 FPS), mit aktivem Shader auch keinen messbaren.</p>
+</div></section>
+
+<section class="block" id="installation"><div class="innen">
+  <div lang="de" class="sprache">
+  <h2>Installation</h2>
+  <ol class="schritte">
+    <li><h3>Fabric installieren</h3><p>Installiere den <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> ab 0.19.3 für Minecraft 26.2.</p></li>
+    <li><h3>Mods ablegen</h3><p>Lade <a href="https://github.com/webmace/sodium-pro/releases/download/v1.0.0/sodium-pro-26.2-1.0.0.jar">Sodium Pro 1.0.0</a> herunter und leg die .jar-Datei in deinen <code>mods</code>-Ordner. Unter Windows ist das <code>%appdata%\.minecraft\mods</code>, unter Linux <code>~/.minecraft/mods</code>.</p></li>
+    <li><h3>Spiel starten</h3><p>Fertig, alles ist schon an. Für das Menü im Spiel legst du noch Fabric API, Mod Menu und Cloth Config dazu.</p></li>
+  </ol>
+  <p class="hinweis">Sodium 0.9.4 ist optional, aber sehr zu empfehlen. Die Fabric API braucht nur das Menü, nicht die Mod selbst. EntityCulling macht Ähnliches, nutze nur eine der beiden Mods.</p>
+  </div>
+  <div lang="en" class="sprache">
+  <h2>Installation (English)</h2>
+  <ol class="schritte">
+    <li><h3>Install Fabric</h3><p>Install <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> 0.19.3 or newer for Minecraft 26.2.</p></li>
+    <li><h3>Add the mod</h3><p>Download <a href="https://github.com/webmace/sodium-pro/releases/download/v1.0.0/sodium-pro-26.2-1.0.0.jar">Sodium Pro 1.0.0</a> and put the .jar file into your <code>mods</code> folder. On Windows that is <code>%appdata%\.minecraft\mods</code>, on Linux <code>~/.minecraft/mods</code>.</p></li>
+    <li><h3>Start the game</h3><p>Done, everything is already on. For the in-game settings, also add Fabric API, Mod Menu and Cloth Config.</p></li>
+  </ol>
+  <p class="hinweis">Sodium 0.9.4 is optional but highly recommended. Only the settings menu needs Fabric API, not the mod itself. EntityCulling does a similar job, so use only one of the two.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="innen">
+  <p>Sodium Pro steht unter der MIT-Lizenz. Die Mod wurde mit KI (Claude) entwickelt.</p>
+  <p>Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt und nicht mit ihnen verbunden. Sodium Pro gehört auch nicht zum Sodium-Projekt.</p>
+</div></footer>
+
+<script>
+// ---- Hier anpassen ----
+const MESSUNG = [
+  {name: 'Nur Sodium', fps: 800, low: 380},
+  {name: 'Sodium + Sodium Pro', fps: 1850, low: 735, wir: true}
+];
+
+// ---- FPS-Balken ----
+const zahl = n => n.toLocaleString('de-DE');
+const maximum = Math.max(...MESSUNG.map(m => m.fps));
+const balken = document.getElementById('balken'), tipp = document.getElementById('tipp'), diagramm = document.getElementById('diagramm');
+for (const [titel, feld] of [['FPS im Schnitt', 'fps'], ['1%-Low-FPS (die langsamsten Bilder)', 'low']]) {
+  const gruppe = document.createElement('div');
+  gruppe.className = 'gruppe';
+  gruppe.innerHTML = `<h3>${titel}</h3>`;
+  for (const m of MESSUNG) {
+    const zeile = document.createElement('div');
+    zeile.className = 'zeile' + (m.wir ? ' wir' : '');
+    zeile.tabIndex = 0;
+    zeile.innerHTML = `<span class="name">${m.name}</span><span class="spur"><i style="--anteil:${m[feld] / maximum}"></i><b>${zahl(m[feld])}</b></span>`;
+    const faktor = (m[feld] / MESSUNG[0][feld]).toLocaleString('de-DE', {maximumFractionDigits: 1, minimumFractionDigits: 1});
+    const zeigen = () => {
+      tipp.textContent = m === MESSUNG[0] ? `${m.name}: ${zahl(m[feld])} FPS` : `${m.name}: ${zahl(m[feld])} FPS, das ${faktor}-Fache von Sodium allein`;
+      const r = zeile.getBoundingClientRect(), d = diagramm.getBoundingClientRect();
+      tipp.style.top = (r.bottom - d.top + 4) + 'px';
+      tipp.style.right = '16px';
+      tipp.classList.add('an');
+    };
+    const weg = () => tipp.classList.remove('an');
+    zeile.addEventListener('pointerenter', zeigen); zeile.addEventListener('pointerleave', weg);
+    zeile.addEventListener('focus', zeigen); zeile.addEventListener('blur', weg);
+    gruppe.append(zeile);
+  }
+  balken.append(gruppe);
+}
+document.getElementById('tabelle').innerHTML = MESSUNG.map(m => `<tr><td>${m.name}</td><td>${zahl(m.fps)}</td><td>${zahl(m.low)}</td></tr>`).join('');
+
+// ---- Szene: Basis von oben mit echten Sichtlinien ----
+// # Wand, t Truhe, k Tier, g Glas
+const PLAN = [
+  '##############################',
+  '#tttttt#........#tttttttttttt#',
+  '#......#..k..k..#............#',
+  '#......#........#..k...k...k.#',
+  '#...............#............#',
+  '#......#..k..k..#............#',
+  '#tttttt#........#tttt....tttt#',
+  '########..####################',
+  '#............................#',
+  '#............................#',
+  '#............................#',
+  '####..#######ggggg######..####',
+  '#........#..........#........#',
+  '#.k..k...#.k..k..k..#tt....tt#',
+  '#........#..........#tt....tt#',
+  '#.k..k...#.k..k..k..#tt....tt#',
+  '#........#..........#tt....tt#',
+  '#tttttttt#..........#tt....tt#',
+  '#tttttttt#tttttttttt#tttttttt#',
+  '##############################'];
+const SPALTEN = 30, ZEILEN = 20;
+const leinwand = document.getElementById('szene'), stift = leinwand.getContext('2d'), zaehler = document.getElementById('zaehler');
+const wand = (x, y) => (PLAN[y]?.[x] ?? '#') === '#';
+const objekte = [];
+PLAN.forEach((z, y) => [...z].forEach((c, x) => { if (c === 't' || c === 'k') objekte.push({x, y, art: c}); }));
+let kamera = {x: 5, y: 9.5}, ziel = null, sichtbarSeit = true;
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Laeuft Feld fuer Feld bis zur ersten Wand, hoechstens bis weit.
+function strahl(x, y, dx, dy, weit) {
+  let fx = Math.floor(x), fy = Math.floor(y);
+  const sx = Math.sign(dx), sy = Math.sign(dy), ax = Math.abs(1 / dx), ay = Math.abs(1 / dy);
+  let nx = (dx > 0 ? fx + 1 - x : x - fx) * ax, ny = (dy > 0 ? fy + 1 - y : y - fy) * ay;
+  if (!dx) nx = Infinity;
+  if (!dy) ny = Infinity;
+  while (true) {
+    const t = Math.min(nx, ny);
+    if (t >= weit) return weit;
+    if (nx < ny) { fx += sx; nx += ax; } else { fy += sy; ny += ay; }
+    if (wand(fx, fy)) return t;
+  }
+}
+function sieht(o) {
+  for (const [ex, ey] of [[.1, .1], [.9, .1], [.1, .9], [.9, .9], [.5, .5]]) {
+    const dx = o.x + ex - kamera.x, dy = o.y + ey - kamera.y, l = Math.hypot(dx, dy) || 1;
+    if (strahl(kamera.x, kamera.y, dx / l, dy / l, l) >= l) return true;
+  }
+  return false;
+}
+function zeichnen() {
+  const b = leinwand.clientWidth, dichte = Math.min(devicePixelRatio || 1, 2);
+  if (!b) return;
+  const breite = Math.round(b * dichte), hoehe = Math.round(breite * ZEILEN / SPALTEN);
+  if (leinwand.width !== breite) { leinwand.width = breite; leinwand.height = hoehe; }
+  const f = breite / SPALTEN;
+  stift.clearRect(0, 0, breite, hoehe);
+  // Lichtkegel
+  stift.beginPath();
+  for (let i = 0; i < 720; i++) {
+    const w = i / 720 * Math.PI * 2, dx = Math.cos(w), dy = Math.sin(w), l = strahl(kamera.x, kamera.y, dx, dy, 60);
+    stift.lineTo((kamera.x + dx * l) * f, (kamera.y + dy * l) * f);
+  }
+  const licht = stift.createRadialGradient(kamera.x * f, kamera.y * f, 0, kamera.x * f, kamera.y * f, 22 * f);
+  licht.addColorStop(0, 'rgba(244,168,60,.34)'); licht.addColorStop(1, 'rgba(244,168,60,.07)');
+  stift.fillStyle = licht; stift.fill();
+  // Waende und Glas
+  PLAN.forEach((z, y) => [...z].forEach((c, x) => {
+    if (c === '#') { stift.fillStyle = (x * 7 + y * 13) % 3 ? '#363b45' : '#3d434e'; stift.fillRect(x * f, y * f, f + .5, f + .5); }
+    if (c === 'g') { stift.fillStyle = 'rgba(160,205,225,.35)'; stift.fillRect(x * f, (y + .38) * f, f + .5, f * .24); }
+  }));
+  // Objekte
+  let anzahl = 0;
+  for (const o of objekte) {
+    const an = sieht(o);
+    anzahl += an;
+    stift.beginPath();
+    if (o.art === 't') stift.rect((o.x + .16) * f, (o.y + .16) * f, .68 * f, .68 * f);
+    else stift.arc((o.x + .5) * f, (o.y + .5) * f, .36 * f, 0, Math.PI * 2);
+    if (an) { stift.fillStyle = o.art === 't' ? '#f4a83c' : '#eceae4'; stift.fill(); }
+    else { stift.strokeStyle = '#59606d'; stift.lineWidth = Math.max(1, dichte); stift.stroke(); }
+  }
+  // Kamera
+  stift.beginPath(); stift.arc(kamera.x * f, kamera.y * f, .42 * f, 0, Math.PI * 2);
+  stift.fillStyle = '#ffffff'; stift.fill();
+  zaehler.textContent = `${anzahl} von ${objekte.length} gerendert`;
+}
+leinwand.addEventListener('pointermove', e => {
+  const r = leinwand.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * SPALTEN, y = (e.clientY - r.top) / r.height * ZEILEN;
+  if (!wand(Math.floor(x), Math.floor(y))) { ziel = {x, y}; if (ruhig) { kamera = ziel; zeichnen(); } }
+});
+leinwand.addEventListener('pointerleave', () => { ziel = null; });
+function bild(zeit) {
+  if (sichtbarSeit) {
+    if (ziel) kamera = ziel;
+    else {
+      // Ohne Maus laeuft die Kamera im Flur auf und ab.
+      const soll = {x: 15 + Math.sin(zeit / 3800) * 12, y: 9.5};
+      kamera = Math.hypot(soll.x - kamera.x, soll.y - kamera.y) > 1 ? {x: 15 + Math.sin(zeit / 3800) * 12, y: 9.5} : {x: kamera.x + (soll.x - kamera.x) * .08, y: 9.5};
+    }
+    zeichnen();
+  }
+  requestAnimationFrame(bild);
+}
+new IntersectionObserver(e => { sichtbarSeit = e[0].isIntersecting; }).observe(leinwand);
+addEventListener('resize', zeichnen);
+zeichnen();
+if (!ruhig) requestAnimationFrame(bild);
+</script>
+</body>
+</html>
